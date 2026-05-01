@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berry Wine — Винний Ресторан | Кам'янець-Подільський</title>
+  <meta name="description" content="Berry Wine — вишуканий винний ресторан з авторською кухнею у самому серці Кам'янця-Подільського.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loader"><div class="loader-inner"><div class="loader-logo">BW</div><div class="loader-bar"></div><div class="loader-txt">Завантаження...</div></div></div>
+<div id="cur"></div><div id="cur-f"></div>
+
+<nav id="navbar">
+  <a class="nav-brand" href="#hero"><span class="nav-logo">Berry Wine</span><span class="nav-tagline">Винний Ресторан</span></a>
+  <ul class="nav-links">
+    <li><a href="#about" data-section="about">Про нас</a></li>
+    <li><a href="#gallery" data-section="gallery">Галерея</a></li>
+    <li><a href="#menu-sec" data-section="menu-sec">Меню</a></li>
+    <li><a href="#reviews" data-section="reviews">Відгуки</a></li>
+    <li><a href="#contact" data-section="contact">Контакти</a></li>
+  </ul>
+  <div class="nav-right">
+    <a class="nav-menu-btn" href="menu.html">📋 Повне меню</a>
+    <a class="nav-cta" href="tel:+380686522975">Резервація</a>
+    <button class="burger" id="burgerBtn" aria-label="Меню"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" id="mobClose">✕</button>
+  <a href="#about">Про нас</a>
+  <a href="#gallery">Галерея</a>
+  <a href="#menu-sec">Меню</a>
+  <a href="#reviews">Відгуки</a>
+  <a href="#contact">Контакти</a>
+  <a href="menu.html" class="mob-hl">📋 Повне меню</a>
+  <div class="mob-contacts"><a href="tel:+380686522975">+380 68 652 2975</a><span>Щодня: 09:00–23:00</span></div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg" style="background-image:url('https://tomato.ua/image/resize/storage/restaurants/6143093a9c700508053f8f1e/16317832266143093a26972_61430933206335.27258176.jpeg?w=1400&h=1400')"></div>
+  <div class="hero-vig"></div>
+  <div class="hero-fade"></div>
+  <canvas id="heroCanvas" style="position:absolute;inset:0;z-index:2;pointer-events:none"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">Кам'янець-Подільський · Площа Польський Ринок</div>
+    <div class="hero-title-row"><h1 class="hero-title">Berry<em>Wine</em></h1></div>
+    <p class="hero-sub">Легка атмосфера та авторська кухня</p>
+    <div class="hero-sep"><span></span><span class="sep-dia">◆</span><span></span></div>
+    <div class="hero-btns">
+      <a href="menu.html" class="btn-gold">Переглянути меню</a>
+      <a href="#about" class="btn-ghost">Дізнатись більше</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Гортайте</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- RIBBON -->
+<div class="ribbon"><div class="ribbon-track">
+  <span>Авторська Кухня</span><span class="rdot">◆</span>
+  <span>Великий Вибір Вин</span><span class="rdot">◆</span>
+  <span>Банкетний Зал до 50 осіб</span><span class="rdot">◆</span>
+  <span>Піца з Дров'яної Печі</span><span class="rdot">◆</span>
+  <span>Європейська Кухня</span><span class="rdot">◆</span>
+  <span>Відкрито Щодня 09:00–23:00</span><span class="rdot">◆</span>
+  <span>Авторська Кухня</span><span class="rdot">◆</span>
+  <span>Великий Вибір Вин</span><span class="rdot">◆</span>
+  <span>Банкетний Зал до 50 осіб</span><span class="rdot">◆</span>
+  <span>Піца з Дров'яної Печі</span><span class="rdot">◆</span>
+  <span>Європейська Кухня</span><span class="rdot">◆</span>
+  <span>Відкрито Щодня 09:00–23:00</span><span class="rdot">◆</span>
+</div></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-media reveal" data-delay="0">
+      <img class="about-img-main" src="https://tomato.ua/image/resize/storage/restaurants/6143093a9c700508053f8f1e/16317832266143093a26972_61430933206335.27258176.jpeg?w=900&h=1200" alt="Berry Wine — інтер'єр" loading="lazy">
+      <img class="about-img-sec" src="https://lh3.googleusercontent.com/p/AF1QipP6D96pE2HYK3fNuHrd7g0W3yMi9YfoXlweG-oz=s680-w680-h510" alt="Berry Wine — зал" loading="lazy">
+      <div class="about-dec"></div>
+      <div class="about-yr">2021</div>
+    </div>
+    <div class="about-text reveal" data-delay="150">
+      <span class="section-label">Про нас</span>
+      <h2 class="section-title">Де кожен ковток<br>розповідає <em>свою історію</em></h2>
+      <div class="sec-div"></div>
+      <p>Ресторація <strong>Berry Wine</strong> — затишний куток вишуканого смаку у самому серці Кам'янця-Подільського, на площі Польський Ринок, просто біля ратуші.</p>
+      <p>Наша візитівка — <em>аристократична простота</em> в інтер'єрі, жива музика та неповторний смак подільських вин. Авторська європейська кухня, де кожна страва — це мистецтво.</p>
+      <p>Незалежно від приводу — романтична вечеря, сімейна зустріч чи корпоративний банкет — ми зробимо ваш вечір незабутнім.</p>
+      <div class="af-grid">
+        <div class="af-item"><span class="af-icon">🍷</span><span class="af-txt">Великий вибір вин</span></div>
+        <div class="af-item"><span class="af-icon">🍕</span><span class="af-txt">Піца з дров'яної печі</span></div>
+        <div class="af-item"><span class="af-icon">🎵</span><span class="af-txt">Жива музика</span></div>
+        <div class="af-item"><span class="af-icon">🏛️</span><span class="af-txt">Банкетний зал до 50 осіб</span></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><span class="stat-n" data-target="4.6">0</span><span class="stat-suf">★</span><div class="stat-l">Рейтинг Google</div></div>
+        <div class="stat"><span class="stat-n" data-target="800">0</span><span class="stat-suf">+</span><div class="stat-l">Відгуків</div></div>
+        <div class="stat"><span class="stat-n" data-target="50">0</span><span class="stat-suf">+</span><div class="stat-l">Страв у меню</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-head reveal" data-delay="0">
+    <span class="section-label">Атмосфера</span>
+    <h2 class="section-title">Галерея <em>вражень</em></h2>
+    <div class="sec-div"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-item gl reveal" data-delay="0" data-label="Інтер'єр ресторану Berry Wine">
+      <img src="https://tomato.ua/image/resize/storage/restaurants/6143093a9c700508053f8f1e/16317832266143093a26972_61430933206335.27258176.jpeg?w=1200&h=1200" alt="Інтер'єр" loading="lazy">
+      <div class="g-ov"><span class="g-lbl">Інтер'єр ресторану</span></div>
+    </div>
+    <div class="g-item reveal" data-delay="80" data-label="Зал ресторану">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipP6D96pE2HYK3fNuHrd7g0W3yMi9YfoXlweG-oz=s680-w680-h510" alt="Зал" loading="lazy">
+      <div class="g-ov"><span class="g-lbl">Зал ресторану</span></div>
+    </div>
+    <div class="g-item reveal" data-delay="160" data-label="Авторська кухня">
+      <img src="https://alltops.com.ua/wp-content/uploads/2025/03/giulia-squillace-aOUrf9LFiLc-unsplash.jpg" alt="Страви" loading="lazy">
+      <div class="g-ov"><span class="g-lbl">Авторська кухня</span></div>
+    </div>
+   <div class="g-item gt reveal" data-delay="60" data-label="Великий вибір вин">
+  <img src="https://cdn.pixabay.com/photo/2020/02/02/15/07/wine-4813260_1280.jpg" alt="Вина" loading="lazy">
+  <div class="g-ov"><span class="g-lbl">Великий вибір вин</span></div>
+</div>
+<div class="g-item reveal" data-delay="120" data-label="Піца з печі">
+  <img src="https://cdn.pixabay.com/photo/2019/06/30/16/22/pizza-4308352_1280.jpg" alt="Піца з печі" loading="lazy">
+  <div class="g-ov"><span class="g-lbl">Піца з печі</span></div>
+</div>
+
+<div class="g-item reveal" data-delay="180" data-label="Рібай Стейк">
+  <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=800" alt="Рібай Стейк" loading="lazy">
+  <div class="g-ov"><span class="g-lbl">Рібай Стейк</span></div>
+</div>
+
+<div class="g-item gw reveal" data-delay="240" data-label="Банкетний зал">
+  <img src="https://cdn.pixabay.com/photo/2023/12/26/16/00/glasses-8470536_1280.jpg" alt="Банкетний зал" loading="lazy">
+  <div class="g-ov"><span class="g-lbl">Банкетний зал</span></div>
+</div>
+
+<div class="g-item reveal" data-delay="100" data-label="Авторські десерти">
+  <img src="https://cdn.pixabay.com/photo/2021/05/24/13/15/cake-6279252_1280.jpg" alt="Авторські десерти" loading="lazy">
+  <div class="g-ov"><span class="g-lbl">Авторські десерти</span></div>
+</div>
+  </div>
+  <div id="lb">
+    <button class="lb-close" id="lbClose">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev">‹</button>
+    <img id="lbImg" src="" alt="">
+    <div class="lb-cap" id="lbCap"></div>
+    <button class="lb-nav lb-next" id="lbNext">›</button>
+  </div>
+</section>
+
+<!-- MENU PREVIEW -->
+<section id="menu-sec">
+  <div class="menu-sec-head reveal" data-delay="0">
+    <span class="section-label">Наша Кухня</span>
+    <h2 class="section-title">Вибрані страви <em>меню</em></h2>
+    <div class="sec-div"></div>
+    <p class="menu-intro">Авторська європейська кухня, піца з дров'яної печі та великий вибір подільських вин</p>
+  </div>
+  <div class="ftabs">
+    <button class="ftab active" data-cat="all">Всі</button>
+    <button class="ftab" data-cat="starters">Закуски</button>
+    <button class="ftab" data-cat="mains">Основні</button>
+    <button class="ftab" data-cat="pizza">Піца</button>
+    <button class="ftab" data-cat="wine">Вина</button>
+    <button class="ftab" data-cat="desserts">Десерти</button>
+  </div>
+  <div class="featured-grid" id="featGrid"></div>
+  <div class="menu-cta-wrap reveal" data-delay="0">
+    <a href="menu.html" class="btn-gold lg">Переглянути повне меню <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-head reveal" data-delay="0">
+    <span class="section-label">Наші Гості</span>
+    <h2 class="section-title">Що кажуть <em>про нас</em></h2>
+    <div class="sec-div"></div>
+  </div>
+  <div class="rv-grid">
+    <div class="rv-card reveal" data-delay="0">
+      <div class="rv-top"><div class="rv-stars">★★★★★</div><div class="rv-src">Google</div></div>
+      <div class="rv-q">"</div>
+      <p class="rv-text">Абсолютно смачні салати, що виглядають та смакують на найвищому рівні. Порції та ціни — приємні. Точно рекомендую всім.</p>
+      <div class="rv-author">Гість Google</div>
+    </div>
+    <div class="rv-card reveal" data-delay="100">
+      <div class="rv-top"><div class="rv-stars">★★★★★</div><div class="rv-src">Google</div></div>
+      <div class="rv-q">"</div>
+      <p class="rv-text">Ми прийшли відзначати день народження — найкращий вибір! Їжа смачна, сервіс теплий і уважний. Обов'язково повернемося!</p>
+      <div class="rv-author">День народження</div>
+    </div>
+    <div class="rv-card reveal" data-delay="200">
+      <div class="rv-top"><div class="rv-stars">★★★★★</div><div class="rv-src">TripAdvisor</div></div>
+      <div class="rv-q">"</div>
+      <p class="rv-text">Новий, сучасний, смачний та неймовірний. Berry Wine — найсмачніше місце в Старому Місті Кам'янця. Нереально комфортно!</p>
+      <div class="rv-author">Міжнародний турист</div>
+    </div>
+    <div class="rv-card reveal" data-delay="300">
+      <div class="rv-top"><div class="rv-stars">★★★★★</div><div class="rv-src">Google</div></div>
+      <div class="rv-q">"</div>
+      <p class="rv-text">Їхня піца — неймовірно смачна. Спробували сицилійську піцу та Цезар з місцевим вином. Якщо ви у Кам'янці — заходьте!</p>
+      <div class="rv-author">Мандрівник</div>
+    </div>
+  </div>
+  <div class="rating-box reveal" data-delay="100">
+    <div class="rating-big">4.6</div>
+    <div class="rating-stars">★★★★★</div>
+    <div class="rating-note">Середній рейтинг на основі 800+ відгуків</div>
+    <div class="rating-plat"><span>Google</span><span class="rdot">·</span><span>TripAdvisor</span><span class="rdot">·</span><span>Instagram</span></div>
+  </div>
+</section>
+
+<!-- RESERVE -->
+<section id="reserve-banner">
+  <div class="reserve-content reveal" data-delay="0">
+    <span class="section-label">Ваш стіл чекає</span>
+    <h2 class="section-title">Вечір, який ви <em>запам'ятаєте</em></h2>
+    <p class="reserve-sub">Зателефонуйте нам — і ми підготуємо для вас ідеальний вечір</p>
+    <a class="reserve-tel" href="tel:+380686522975">+380 68 652 2975</a>
+    <a class="btn-gold lg" href="tel:+380686522975">Забронювати стіл</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="reveal" data-delay="0">
+      <span class="section-label">Знайдіть нас</span>
+      <h2 class="section-title">Контакти <em>&amp; Адреса</em></h2>
+      <div class="sec-div"></div>
+      <div class="ci-item">
+        <div class="ci-lbl">📍 Адреса</div>
+        <div class="ci-val">Площа Польський Ринок, 3/2В</div>
+        <div class="ci-sub">Кам'янець-Подільський, Хмельницька обл., 32301</div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-lbl">📞 Телефон</div>
+        <div class="ci-val"><a href="tel:+380686522975">+380 68 652 2975</a></div>
+        <div class="ci-sub"><a href="tel:+380679205342">+380 67 920 5342</a></div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-lbl">🕐 Години роботи</div>
+        <div class="h-grid">
+          <span class="h-day">Пн – Пт</span><span class="h-time">09:00 – 23:00</span>
+          <span class="h-day">Сб – Нд</span><span class="h-time">09:00 – 23:00</span>
+        </div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-lbl">🌐 Соціальні мережі</div>
+        <div class="soc-btns">
+          <a href="https://www.instagram.com/berry__wine" target="_blank" rel="noopener" class="soc-btn soc-ig">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            @berry__wine
+          </a>
+          <a href="https://www.tiktok.com/@berry_wine_kp" target="_blank" rel="noopener" class="soc-btn soc-tt">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9a8.18 8.18 0 004.78 1.53V7.08a4.85 4.85 0 01-1.01-.39z"/></svg>
+            @berry_wine_kp
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" data-delay="150">
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2596.67!2d26.5706!3d48.6759!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4733c7e1e3af081f%3A0x2b0ba82947366b90!2sBerry%20Wine!5e0!3m2!1suk!2sua!4v1700000000000!5m2!1suk!2sua" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Berry Wine на карті"></iframe>
+        <div class="map-card">
+          <div class="mc-info"><div class="mc-name">Berry Wine</div><div class="mc-addr">пл. Польський Ринок, 3/2В</div></div>
+          <a href="https://maps.google.com/?q=48.6759002,26.5731936" target="_blank" class="mc-link">На карті →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#hero">Berry Wine</a>
+      <div class="ft-tagline">Винний Ресторан · Кам'янець-Подільський</div>
+      <p>Легка атмосфера, авторська кухня та неповторний смак подільських вин у серці Старого Міста.</p>
+      <div class="ft-socials">
+        <a href="https://www.instagram.com/berry__wine" target="_blank" rel="noopener" class="ft-soc" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+        <a href="https://www.tiktok.com/@berry_wine_kp" target="_blank" rel="noopener" class="ft-soc" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9a8.18 8.18 0 004.78 1.53V7.08a4.85 4.85 0 01-1.01-.39z"/></svg></a>
+      </div>
+    </div>
+    <div class="ft-col"><h4>Навігація</h4><ul>
+      <li><a href="#about">Про нас</a></li>
+      <li><a href="#gallery">Галерея</a></li>
+      <li><a href="#menu-sec">Меню</a></li>
+      <li><a href="menu.html">Повне меню</a></li>
+      <li><a href="#reviews">Відгуки</a></li>
+      <li><a href="#contact">Контакти</a></li>
+    </ul></div>
+    <div class="ft-col"><h4>Меню</h4><ul>
+      <li><a href="menu.html#starters">Холодні закуски</a></li>
+      <li><a href="menu.html#hot">Гарячі закуски</a></li>
+      <li><a href="menu.html#mains">Основні страви</a></li>
+      <li><a href="menu.html#pizza">Піца</a></li>
+      <li><a href="menu.html#wine">Вина</a></li>
+      <li><a href="menu.html#desserts">Десерти</a></li>
+    </ul></div>
+    <div class="ft-col"><h4>Контакти</h4><ul>
+      <li><a href="tel:+380686522975">+380 68 652 2975</a></li>
+      <li><a href="tel:+380679205342">+380 67 920 5342</a></li>
+      <li><span>пл. Польський Ринок, 3/2В</span></li>
+      <li><span>Кам'янець-Подільський</span></li>
+      <li><span>Щодня: 09:00–23:00</span></li>
+    </ul></div>
+  </div>
+  <div class="ft-bot">
+    <p class="ft-copy">© 2025 Berry Wine. Всі права захищені.</p>
+    <p class="ft-credit">Кам'янець-Подільський · Площа Польський Ринок, 3/2В</p>
+  </div>
+</footer>
+<button id="backTop" aria-label="Вгору">↑</button>
+<script src="main.js"></script>
+</body>
+</html>

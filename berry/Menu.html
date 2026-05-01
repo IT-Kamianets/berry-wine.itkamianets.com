@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Меню — Berry Wine | Кам'янець-Подільський</title>
+  <meta name="description" content="Повне меню ресторації Berry Wine — закуски, основні страви, піца, вина, десерти.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── MENU PAGE SPECIFIC ── */
+    .menu-page-hero{
+      min-height:340px;display:flex;align-items:center;justify-content:center;
+      text-align:center;position:relative;overflow:hidden;padding:8rem 2rem 4rem;
+      background:radial-gradient(ellipse 100% 140% at 50% 60%,var(--wine) 0%,var(--deep) 70%);
+    }
+    .menu-page-hero::before{
+      content:'';position:absolute;inset:0;
+      background:url('https://tomato.ua/image/resize/storage/restaurants/6143093a9c700508053f8f1e/16317832266143093a26972_61430933206335.27258176.jpeg?w=1400&h=1400')
+      center/cover no-repeat;opacity:.07;filter:blur(2px);
+    }
+    .menu-page-hero-content{position:relative;z-index:1}
+    .menu-page-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,7vw,5rem);
+      font-weight:300;color:var(--cream);line-height:1}
+    .menu-page-hero h1 em{font-style:italic;color:var(--rose);display:block}
+    .menu-page-hero p{font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:1.1rem;color:var(--muted);margin-top:1rem}
+    .back-link{display:inline-flex;align-items:center;gap:.5rem;
+      font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+      color:var(--muted);border:1px solid var(--border);padding:.5rem 1.2rem;
+      transition:color .3s,border-color .3s;margin-bottom:2rem}
+    .back-link:hover{color:var(--gold);border-color:rgba(201,168,76,.4)}
+
+    /* Category tabs */
+    .cat-nav{
+      position:sticky;top:0;z-index:200;
+      background:rgba(14,0,4,.97);backdrop-filter:blur(24px);
+      border-bottom:1px solid rgba(255,255,255,.05);
+      padding:0 5rem;display:flex;align-items:center;gap:0;overflow-x:auto;
+    }
+    .cat-nav::-webkit-scrollbar{height:2px}
+    .cat-nav::-webkit-scrollbar-thumb{background:var(--border)}
+    .cat-btn{
+      font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+      color:var(--muted);padding:1.1rem 1.6rem;background:none;border:none;
+      white-space:nowrap;position:relative;transition:color .3s;flex-shrink:0;
+    }
+    .cat-btn::after{
+      content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+      background:var(--gold);transform:scaleX(0);transition:transform .35s var(--easeExpo);
+    }
+    .cat-btn.active{color:var(--gold)}.cat-btn.active::after{transform:scaleX(1)}
+
+    /* Search + filter bar */
+    .menu-toolbar{
+      display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+      padding:2rem 5rem;background:rgba(26,0,5,.5);
+    }
+    .search-wrap{position:relative;flex:1;min-width:200px;max-width:360px}
+    .search-wrap input{
+      width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);
+      color:var(--txt);font-family:'Raleway',sans-serif;font-size:.82rem;
+      padding:.7rem 1rem .7rem 2.6rem;outline:none;transition:border-color .3s;
+    }
+    .search-wrap input::placeholder{color:var(--muted)}
+    .search-wrap input:focus{border-color:rgba(201,168,76,.4)}
+    .search-wrap svg{position:absolute;left:.8rem;top:50%;transform:translateY(-50%);
+      color:var(--muted);pointer-events:none}
+    .toolbar-count{font-size:.72rem;color:var(--muted);margin-left:auto;
+      font-family:'Cinzel',serif;letter-spacing:.15em}
+
+    /* Admin toggle */
+    .admin-toggle-btn{
+      font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;
+      color:var(--muted);border:1px solid var(--border);padding:.5rem 1rem;background:none;
+      transition:all .3s;margin-left:auto;
+    }
+    .admin-toggle-btn:hover,.admin-toggle-btn.active{
+      color:var(--gold);border-color:rgba(201,168,76,.4);background:rgba(201,168,76,.05)
+    }
+
+    /* Menu category section */
+    .menu-section{padding:4rem 5rem;border-bottom:1px solid rgba(255,255,255,.04)}
+    .menu-section:last-of-type{border-bottom:none}
+    .cat-header{display:flex;align-items:center;justify-content:space-between;
+      margin-bottom:2.5rem;gap:1rem;flex-wrap:wrap}
+    .cat-title-wrap{display:flex;align-items:center;gap:1.5rem}
+    .cat-icon{font-size:2rem;opacity:.7}
+    .cat-name{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--cream)}
+    .cat-count{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.2em;
+      color:var(--muted);border:1px solid var(--border);padding:.25rem .7rem}
+
+    /* Menu item cards */
+    .items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1px;
+      background:rgba(255,255,255,.03)}
+    .menu-item{
+      background:var(--deep);padding:2rem 2.2rem;
+      border:1px solid rgba(255,255,255,.04);position:relative;overflow:hidden;
+      transition:background .35s,border-color .35s,transform .35s;
+    }
+    .menu-item:hover{background:rgba(92,10,26,.2);border-color:var(--border);transform:translateY(-2px)}
+    .menu-item.hidden{display:none}
+    .item-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.5rem}
+    .item-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--cream);flex:1}
+    .item-price{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);white-space:nowrap}
+    .item-desc{font-size:.78rem;color:var(--muted);line-height:1.65;margin-bottom:.9rem}
+    .item-footer{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+    .item-weight{font-size:.68rem;color:rgba(196,160,154,.5);letter-spacing:.1em}
+    .item-tag{font-size:.55rem;background:rgba(192,25,44,.15);color:var(--rose);
+      border:1px solid rgba(192,25,44,.22);padding:.18rem .55rem;letter-spacing:.1em}
+    .item-tag.tag-hit{background:rgba(201,168,76,.12);color:var(--gold);border-color:rgba(201,168,76,.25)}
+    .item-tag.tag-chef{background:rgba(212,82,106,.12);color:var(--rose);border-color:rgba(212,82,106,.25)}
+    .item-tag.tag-new{background:rgba(60,120,60,.15);color:#8bc48a;border-color:rgba(60,120,60,.3)}
+
+    /* Admin actions on card */
+    .item-actions{display:none;gap:.4rem}
+    .admin-mode .item-actions{display:flex}
+    .ia-btn{
+      background:none;border:1px solid var(--border);color:var(--muted);
+      font-size:.62rem;padding:.3rem .6rem;transition:all .3s;font-family:'Cinzel',serif;
+      letter-spacing:.1em;
+    }
+    .ia-btn:hover{color:var(--gold);border-color:rgba(201,168,76,.4)}
+    .ia-btn.del:hover{color:var(--rose);border-color:rgba(192,25,44,.4)}
+
+    /* Admin panel */
+    #adminPanel{
+      position:fixed;right:0;top:0;bottom:0;width:440px;z-index:900;
+      background:rgba(14,0,4,.98);backdrop-filter:blur(24px);
+      border-left:1px solid var(--border);
+      transform:translateX(100%);transition:transform .45s var(--easeExpo);
+      overflow-y:auto;padding:2rem;
+    }
+    #adminPanel.open{transform:translateX(0)}
+    .panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem}
+    .panel-title{font-family:'Cinzel',serif;font-size:.9rem;letter-spacing:.2em;color:var(--gold)}
+    .panel-close{background:none;border:none;color:var(--muted);font-size:1.4rem;
+      line-height:1;transition:color .3s}.panel-close:hover{color:var(--gold)}
+    .form-group{margin-bottom:1.2rem}
+    .form-label{display:block;font-family:'Cinzel',serif;font-size:.55rem;
+      letter-spacing:.25em;color:var(--gold);text-transform:uppercase;margin-bottom:.5rem}
+    .form-input,.form-select,.form-textarea{
+      width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);
+      color:var(--txt);font-family:'Raleway',sans-serif;font-size:.85rem;
+      padding:.7rem 1rem;outline:none;transition:border-color .3s;
+    }
+    .form-input:focus,.form-select:focus,.form-textarea:focus{border-color:rgba(201,168,76,.4)}
+    .form-select option{background:#1A0005;color:var(--txt)}
+    .form-textarea{resize:vertical;min-height:80px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .form-check{display:flex;align-items:center;gap:.6rem;margin-top:.3rem}
+    .form-check input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px}
+    .form-check label{font-size:.78rem;color:var(--muted)}
+    .form-actions{display:flex;gap:.7rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+    .btn-save{flex:1;font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.2em;
+      text-transform:uppercase;color:var(--deep);background:var(--gold);border:none;
+      padding:.9rem;transition:background .3s;cursor:pointer}
+    .btn-save:hover{background:var(--gold-lt)}
+    .btn-cancel{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.2em;
+      text-transform:uppercase;color:var(--muted);background:none;
+      border:1px solid var(--border);padding:.9rem 1.2rem;transition:all .3s;cursor:pointer}
+    .btn-cancel:hover{color:var(--txt);border-color:rgba(255,255,255,.2)}
+    .btn-reset{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.15em;
+      text-transform:uppercase;color:var(--rose);background:none;
+      border:1px solid rgba(192,25,44,.25);padding:.5rem 1rem;cursor:pointer;
+      transition:all .3s;width:100%;margin-top:1rem}
+    .btn-reset:hover{background:rgba(192,25,44,.1)}
+
+    /* Toast */
+    #toast{
+      position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);
+      z-index:9999;background:rgba(26,0,5,.95);backdrop-filter:blur(16px);
+      border:1px solid var(--border);color:var(--txt);
+      font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.15em;
+      padding:.9rem 2rem;transition:transform .4s var(--easeExpo),opacity .4s;
+      opacity:0;white-space:nowrap;
+    }
+    #toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+    #toast.success{border-color:rgba(201,168,76,.4);color:var(--gold)}
+    #toast.error{border-color:rgba(192,25,44,.4);color:var(--rose)}
+
+    /* Empty state */
+    .empty-state{text-align:center;padding:4rem 2rem;grid-column:1/-1}
+    .empty-state p{font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:1.2rem;color:var(--muted)}
+
+    /* Overlay */
+    #overlay{position:fixed;inset:0;z-index:899;background:rgba(0,0,0,.5);
+      backdrop-filter:blur(4px);display:none}
+    #overlay.show{display:block}
+
+    /* Delete confirm */
+    #confirmModal{
+      position:fixed;inset:0;z-index:950;display:none;
+      align-items:center;justify-content:center;
+      background:rgba(0,0,0,.7);backdrop-filter:blur(8px);
+    }
+    #confirmModal.show{display:flex}
+    .confirm-box{
+      background:var(--deep);border:1px solid var(--border);
+      padding:2.5rem;max-width:380px;width:90%;text-align:center;
+    }
+    .confirm-box h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;
+      color:var(--cream);margin-bottom:.8rem}
+    .confirm-box p{font-size:.82rem;color:var(--muted);margin-bottom:2rem;line-height:1.7}
+    .confirm-actions{display:flex;gap:.8rem;justify-content:center}
+    .btn-confirm-del{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.15em;
+      text-transform:uppercase;color:#fff;background:var(--ruby);border:none;
+      padding:.8rem 1.8rem;cursor:pointer;transition:background .3s}
+    .btn-confirm-del:hover{background:var(--crimson)}
+    .btn-confirm-cancel{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.15em;
+      text-transform:uppercase;color:var(--muted);background:none;
+      border:1px solid var(--border);padding:.8rem 1.8rem;cursor:pointer;transition:all .3s}
+    .btn-confirm-cancel:hover{color:var(--txt);border-color:rgba(255,255,255,.2)}
+
+    /* Responsive overrides */
+    @media(max-width:900px){
+      .cat-nav{padding:0 1rem}
+      .menu-section{padding:3rem 1.5rem}
+      .menu-toolbar{padding:1.2rem 1.5rem}
+      #adminPanel{width:100%;max-width:100%}
+      .items-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<div id="loader"><div class="loader-inner"><div class="loader-logo">BW</div><div class="loader-bar"></div><div class="loader-txt">Завантаження...</div></div></div>
+<div id="cur"></div><div id="cur-f"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-brand" href="index.html"><span class="nav-logo">Berry Wine</span><span class="nav-tagline">Винний Ресторан</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">Про нас</a></li>
+    <li><a href="index.html#gallery">Галерея</a></li>
+    <li><a href="#" class="active">Меню</a></li>
+    <li><a href="index.html#reviews">Відгуки</a></li>
+    <li><a href="index.html#contact">Контакти</a></li>
+  </ul>
+  <div class="nav-right">
+    <a class="nav-cta" href="tel:+380686522975">Резервація</a>
+    <button class="burger" id="burgerBtn" aria-label="Меню"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" id="mobClose">✕</button>
+  <a href="index.html">Головна</a>
+  <a href="index.html#about">Про нас</a>
+  <a href="index.html#gallery">Галерея</a>
+  <a href="index.html#reviews">Відгуки</a>
+  <a href="index.html#contact">Контакти</a>
+  <div class="mob-contacts"><a href="tel:+380686522975">+380 68 652 2975</a><span>Щодня: 09:00–23:00</span></div>
+</div>
+
+<!-- HERO -->
+<div class="menu-page-hero">
+  <div class="menu-page-hero-content">
+    <a href="index.html" class="back-link">← Повернутись на головну</a>
+    <div style="overflow:hidden"><h1 style="transform:translateY(105%);animation:slideUp 1s .2s var(--easeExpo) forwards">Наше <em>Меню</em></h1></div>
+    <p style="opacity:0;animation:fadeUp .9s .6s var(--easeExpo) forwards">Авторська кухня · Піца з печі · Подільські вина</p>
+  </div>
+</div>
+
+<!-- STICKY CATEGORY NAV -->
+<div class="cat-nav" id="catNav">
+  <button class="cat-btn active" data-cat="all">Все меню</button>
+  <button class="cat-btn" data-cat="starters">🥗 Холодні закуски</button>
+  <button class="cat-btn" data-cat="hot">🔥 Гарячі закуски</button>
+  <button class="cat-btn" data-cat="mains">🍽️ Основні страви</button>
+  <button class="cat-btn" data-cat="pizza">🍕 Піца</button>
+  <button class="cat-btn" data-cat="wine">🍷 Вина</button>
+  <button class="cat-btn" data-cat="desserts">🍰 Десерти</button>
+</div>
+
+<!-- TOOLBAR -->
+<div class="menu-toolbar">
+  <div class="search-wrap">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="searchInput" placeholder="Пошук страв...">
+  </div>
+  <span class="toolbar-count" id="toolbarCount"></span>
+  <button class="admin-toggle-btn" id="adminToggle">⚙ Редагувати меню</button>
+</div>
+
+<!-- MENU CONTENT -->
+<div id="menuContent"></div>
+
+<!-- ADMIN PANEL (slide-in) -->
+<div id="overlay"></div>
+<div id="adminPanel">
+  <div class="panel-header">
+    <span class="panel-title" id="panelTitle">Додати страву</span>
+    <button class="panel-close" id="panelClose">✕</button>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Категорія *</label>
+    <select class="form-select" id="fCat">
+      <option value="starters">🥗 Холодні закуски</option>
+      <option value="hot">🔥 Гарячі закуски</option>
+      <option value="mains">🍽️ Основні страви</option>
+      <option value="pizza">🍕 Піца</option>
+      <option value="wine">🍷 Вина</option>
+      <option value="desserts">🍰 Десерти</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Назва страви *</label>
+    <input class="form-input" id="fName" type="text" placeholder="Наприклад: Рібай Стейк">
+  </div>
+  <div class="form-group">
+    <label class="form-label">Опис</label>
+    <textarea class="form-textarea" id="fDesc" placeholder="Склад, особливості приготування..."></textarea>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label">Ціна (₴) *</label>
+      <input class="form-input" id="fPrice" type="number" placeholder="295">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Вага / Об'єм</label>
+      <input class="form-input" id="fWeight" type="text" placeholder="300 г">
+    </div>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Мітка (необов'язково)</label>
+    <select class="form-select" id="fTag">
+      <option value="">Без мітки</option>
+      <option value="Хіт">🔥 Хіт</option>
+      <option value="Шеф рекомендує">👨‍🍳 Шеф рекомендує</option>
+      <option value="Популярне">⭐ Популярне</option>
+      <option value="Преміум">💎 Преміум</option>
+      <option value="Нове">✨ Нове</option>
+      <option value="Гостро">🌶️ Гостро</option>
+      <option value="Місцеве">🌿 Місцеве</option>
+      <option value="Хаус">🏠 Хаус</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <div class="form-check">
+      <input type="checkbox" id="fFeatured">
+      <label for="fFeatured">Показувати на головній сторінці</label>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button class="btn-cancel" id="formCancel">Скасувати</button>
+    <button class="btn-save" id="formSave">Зберегти страву</button>
+  </div>
+
+  <hr style="border:none;border-top:1px solid var(--border);margin:2rem 0">
+  <button class="btn-reset" id="resetMenu">↺ Відновити меню за замовчуванням</button>
+  <p style="font-size:.68rem;color:var(--muted);text-align:center;margin-top:.7rem;line-height:1.6">
+    Меню зберігається у браузері (localStorage).<br>Відновлення поверне початкові 32 страви.
+  </p>
+</div>
+
+<!-- DELETE CONFIRM -->
+<div id="confirmModal">
+  <div class="confirm-box">
+    <h3>Видалити страву?</h3>
+    <p id="confirmText">Ця дія незворотна. Страву буде назавжди видалено з меню.</p>
+    <div class="confirm-actions">
+      <button class="btn-confirm-cancel" id="confirmNo">Скасувати</button>
+      <button class="btn-confirm-del" id="confirmYes">Видалити</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div class="ft-brand">
+      <a class="ft-logo" href="index.html">Berry Wine</a>
+      <div class="ft-tagline">Винний Ресторан · Кам'янець-Подільський</div>
+      <p>Легка атмосфера, авторська кухня та неповторний смак подільських вин у серці Старого Міста.</p>
+      <div class="ft-socials">
+        <a href="https://www.instagram.com/berry__wine" target="_blank" rel="noopener" class="ft-soc" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@berry_wine_kp" target="_blank" rel="noopener" class="ft-soc" aria-label="TikTok">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9a8.18 8.18 0 004.78 1.53V7.08a4.85 4.85 0 01-1.01-.39z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="ft-col"><h4>Меню</h4><ul>
+      <li><a href="#starters">Холодні закуски</a></li>
+      <li><a href="#hot">Гарячі закуски</a></li>
+      <li><a href="#mains">Основні страви</a></li>
+      <li><a href="#pizza">Піца</a></li>
+      <li><a href="#wine">Вина</a></li>
+      <li><a href="#desserts">Десерти</a></li>
+    </ul></div>
+    <div class="ft-col"><h4>Контакти</h4><ul>
+      <li><a href="tel:+380686522975">+380 68 652 2975</a></li>
+      <li><a href="tel:+380679205342">+380 67 920 5342</a></li>
+      <li><span>пл. Польський Ринок, 3/2В</span></li>
+      <li><span>Кам'янець-Подільський</span></li>
+      <li><span>Щодня: 09:00–23:00</span></li>
+    </ul></div>
+  </div>
+  <div class="ft-bot">
+    <p class="ft-copy">© 2025 Berry Wine. Всі права захищені.</p>
+    <p class="ft-credit">Кам'янець-Подільський · Площа Польський Ринок, 3/2В</p>
+  </div>
+</footer>
+
+<button id="backTop" aria-label="Вгору">↑</button>
+
+<script src="main.js"></script>
+<script>
+/* ── MENU PAGE LOGIC ── */
+(function(){
+  const CATS = {
+    starters:{ label:'Холодні закуски', icon:'🥗' },
+    hot:     { label:'Гарячі закуски',  icon:'🔥' },
+    mains:   { label:'Основні страви',  icon:'🍽️' },
+    pizza:   { label:'Піца',            icon:'🍕' },
+    wine:    { label:'Вина',            icon:'🍷' },
+    desserts:{ label:'Десерти',         icon:'🍰' },
+  };
+
+  let data = BW.getMenuData();
+  let editingId = null;
+  let deleteId  = null;
+  let isAdmin   = false;
+  let activeFilter = 'all';
+  let searchQ = '';
+
+  /* ── RENDER ── */
+  function render(){
+    const content = document.getElementById('menuContent');
+    const cats = activeFilter === 'all' ? Object.keys(CATS) : [activeFilter];
+    let totalShown = 0;
+    let html = '';
+
+    cats.forEach(cat => {
+      let items = data.filter(d => d.cat === cat);
+      if(searchQ){
+        const q = searchQ.toLowerCase();
+        items = items.filter(d =>
+          d.name.toLowerCase().includes(q) ||
+          d.desc.toLowerCase().includes(q) ||
+          (d.tag && d.tag.toLowerCase().includes(q))
+        );
+      }
+      if(!items.length && activeFilter !== 'all') {
+        html += `<div class="menu-section" id="${cat}">
+          <div class="cat-header"><div class="cat-title-wrap">
+            <span class="cat-icon">${CATS[cat].icon}</span>
+            <span class="cat-name">${CATS[cat].label}</span>
+          </div></div>
+          <div class="items-grid"><div class="empty-state"><p>Страв не знайдено</p></div></div>
+        </div>`;
+        return;
+      }
+      if(!items.length) return;
+      totalShown += items.length;
+
+      html += `<div class="menu-section" id="${cat}">
+        <div class="cat-header">
+          <div class="cat-title-wrap">
+            <span class="cat-icon">${CATS[cat].icon}</span>
+            <span class="cat-name">${CATS[cat].label}</span>
+          </div>
+          <span class="cat-count">${items.length} страв</span>
+          ${isAdmin ? `<button class="ia-btn" onclick="window.__bwAddInCat('${cat}')">+ Додати</button>` : ''}
+        </div>
+        <div class="items-grid">
+          ${items.map(d => itemCard(d)).join('')}
+        </div>
+      </div>`;
+    });
+
+    if(!html){
+      html = `<div style="text-align:center;padding:6rem 2rem">
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;color:var(--muted)">
+          За запитом "${searchQ}" нічого не знайдено
+        </p>
+      </div>`;
+    }
+
+    content.innerHTML = html;
+    document.getElementById('toolbarCount').textContent =
+      totalShown ? `${totalShown} страв` : '';
+
+    if(isAdmin) content.classList.add('admin-mode');
+    else content.classList.remove('admin-mode');
+  }
+
+  function itemCard(d){
+    const tagClass = d.tag === 'Хіт' || d.tag === 'Популярне' ? 'tag-hit'
+      : d.tag === 'Шеф рекомендує' ? 'tag-chef'
+      : d.tag === 'Нове' ? 'tag-new' : '';
+    return `<div class="menu-item" data-id="${d.id}">
+      <div class="item-header">
+        <div class="item-name">${d.name}</div>
+        <div class="item-price">₴ ${d.price}</div>
+      </div>
+      <div class="item-desc">${d.desc}</div>
+      <div class="item-footer">
+        <span class="item-weight">${d.weight}</span>
+        ${d.tag ? `<span class="item-tag ${tagClass}">${d.tag}</span>` : ''}
+        <div class="item-actions">
+          <button class="ia-btn" onclick="window.__bwEdit(${d.id})">✎ Редагувати</button>
+          <button class="ia-btn del" onclick="window.__bwDeleteConfirm(${d.id})">✕ Видалити</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  /* ── CATEGORY NAV ── */
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.cat;
+      render();
+      if(activeFilter !== 'all'){
+        const sec = document.getElementById(activeFilter);
+        if(sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+
+  /* ── SEARCH ── */
+  document.getElementById('searchInput').addEventListener('input', function(){
+    searchQ = this.value.trim();
+    render();
+  });
+
+  /* ── ADMIN TOGGLE ── */
+  document.getElementById('adminToggle').addEventListener('click', function(){
+    isAdmin = !isAdmin;
+    this.classList.toggle('active', isAdmin);
+    this.textContent = isAdmin ? '✓ Режим редагування' : '⚙ Редагувати меню';
+    if(isAdmin) openPanel(null);
+    else closePanel();
+    render();
+  });
+
+  /* ── PANEL ── */
+  function openPanel(item){
+    editingId = item ? item.id : null;
+    document.getElementById('panelTitle').textContent = item ? 'Редагувати страву' : 'Додати страву';
+    document.getElementById('fCat').value    = item ? item.cat     : 'starters';
+    document.getElementById('fName').value   = item ? item.name    : '';
+    document.getElementById('fDesc').value   = item ? item.desc    : '';
+    document.getElementById('fPrice').value  = item ? item.price   : '';
+    document.getElementById('fWeight').value = item ? item.weight  : '';
+    document.getElementById('fTag').value    = item ? (item.tag||'') : '';
+    document.getElementById('fFeatured').checked = item ? !!item.featured : false;
+    document.getElementById('adminPanel').classList.add('open');
+    document.getElementById('overlay').classList.add('show');
+  }
+  function closePanel(){
+    document.getElementById('adminPanel').classList.remove('open');
+    document.getElementById('overlay').classList.remove('show');
+    editingId = null;
+  }
+  document.getElementById('panelClose').addEventListener('click', closePanel);
+  document.getElementById('formCancel').addEventListener('click', closePanel);
+  document.getElementById('overlay').addEventListener('click', closePanel);
+
+  /* ── SAVE ── */
+  document.getElementById('formSave').addEventListener('click', () => {
+    const name  = document.getElementById('fName').value.trim();
+    const price = document.getElementById('fPrice').value.trim();
+    if(!name){ toast('Введіть назву страви', 'error'); return; }
+    if(!price){ toast('Введіть ціну', 'error'); return; }
+
+    const item = {
+      id:       editingId || Date.now(),
+      cat:      document.getElementById('fCat').value,
+      name,
+      desc:     document.getElementById('fDesc').value.trim(),
+      price,
+      weight:   document.getElementById('fWeight').value.trim() || '—',
+      tag:      document.getElementById('fTag').value,
+      featured: document.getElementById('fFeatured').checked,
+    };
+
+    if(editingId){
+      data = data.map(d => d.id === editingId ? item : d);
+      toast('✓ Страву оновлено');
+    } else {
+      data.push(item);
+      toast('✓ Страву додано');
+    }
+    BW.saveMenuData(data);
+    closePanel();
+    render();
+  });
+
+  /* ── EDIT ── */
+  window.__bwEdit = function(id){
+    const item = data.find(d => d.id === id);
+    if(item) openPanel(item);
+  };
+
+  /* ── ADD IN CAT ── */
+  window.__bwAddInCat = function(cat){
+    openPanel(null);
+    document.getElementById('fCat').value = cat;
+  };
+
+  /* ── DELETE ── */
+  window.__bwDeleteConfirm = function(id){
+    const item = data.find(d => d.id === id);
+    if(!item) return;
+    deleteId = id;
+    document.getElementById('confirmText').textContent =
+      `Видалити "${item.name}"? Цю дію неможливо скасувати.`;
+    document.getElementById('confirmModal').classList.add('show');
+  };
+  document.getElementById('confirmNo').addEventListener('click', () => {
+    document.getElementById('confirmModal').classList.remove('show');
+    deleteId = null;
+  });
+  document.getElementById('confirmYes').addEventListener('click', () => {
+    if(deleteId){
+      data = data.filter(d => d.id !== deleteId);
+      BW.saveMenuData(data);
+      toast('✓ Страву видалено');
+      render();
+    }
+    document.getElementById('confirmModal').classList.remove('show');
+    deleteId = null;
+  });
+
+  /* ── RESET ── */
+  document.getElementById('resetMenu').addEventListener('click', () => {
+    if(confirm('Відновити меню за замовчуванням? Всі зміни буде втрачено.')){
+      data = BW.DEFAULT_MENU;
+      BW.saveMenuData(data);
+      toast('✓ Меню відновлено');
+      render();
+    }
+  });
+
+  /* ── TOAST ── */
+  let toastTimer;
+  function toast(msg, type='success'){
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'show ' + type;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.className = ''; }, 3000);
+  }
+  window.__bwToast = toast;
+
+  /* ── URL HASH SUPPORT ── */
+  const hash = location.hash.replace('#','');
+  if(hash && CATS[hash]){
+    activeFilter = hash;
+    document.querySelectorAll('.cat-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.cat === hash);
+    });
+    setTimeout(() => {
+      const sec = document.getElementById(hash);
+      if(sec) sec.scrollIntoView({behavior:'smooth'});
+    }, 500);
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
